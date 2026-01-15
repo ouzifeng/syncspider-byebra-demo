@@ -7,7 +7,7 @@
       content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
     />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Product Details | Purbeck Ice Cream B2B Portal</title>
+    <title>Product Details | ByeBra B2B Portal</title>
   </head>
   <body
     x-data="{
@@ -16,56 +16,72 @@
       'darkMode': false,
       'cartCount': 3,
       'user': {
-        name: 'Sarah Mitchell',
-        email: 'sarah.mitchell@thecornishcafe.co.uk',
-        company: 'The Cornish Cafe',
+        name: 'Anna de Vries',
+        email: 'anna.devries@demodeboutique.nl',
+        company: 'De Mode Boutique',
         role: 'Buyer'
       },
       'product': {
-        id: 6,
-        name: 'Cherry, Red Grape & Hibiscus Sorbet',
-        sku: 'CRH-SORBET',
-        description: 'A refreshing and vibrant sorbet combining the sweetness of cherries and red grapes with the delicate floral notes of hibiscus. Made with real fruit and no artificial colours or flavours. Perfect for a light, dairy-free dessert option.',
-        category: 'Sorbet',
-        image: './images/product/icrecream/cherry_hibiscus-400x400.png',
+        id: 1,
+        name: 'Lace-It Push-Up Bra',
+        sku: 'LPU',
+        description: 'The ultimate backless and strapless solution. Our Lace-It Push-Up Bra features an innovative lace-up front design that creates stunning cleavage while remaining completely invisible under clothing. Perfect for deep plunge necklines, backless dresses, and wedding attire.',
+        category: 'Adhesive Bras',
+        image: './images/product/byebra/lace-it-bra.png',
         features: [
-          'Made with real cherries and red grapes',
-          'Natural hibiscus flower infusion',
-          'Dairy-free and vegan friendly',
-          'No artificial colours or flavours',
-          'Gluten-free',
-          'Store at -18°C or below'
+          'Self-adhesive medical-grade silicone',
+          'Adjustable lace-up front for customizable lift',
+          'Reusable up to 25+ applications',
+          'Waterproof and sweat-resistant',
+          'Hypoallergenic and skin-safe',
+          'Available in multiple cup sizes'
         ],
-        sizes: [
-          { name: '125ml', price: 2.50, sku: 'CRH-125' },
-          { name: '500ml', price: 5.95, sku: 'CRH-500' },
-          { name: '2L', price: 12.50, sku: 'CRH-2L' },
-          { name: '4L', price: 22.00, sku: 'CRH-4L' },
-          { name: '5L Napoli', price: 24.00, sku: 'CRH-5L' }
+        sizes: ['A', 'B', 'C', 'D'],
+        colors: ['Nude', 'Black'],
+        variants: [
+          { size: 'A', color: 'Nude', sku: 'LPU-A-NDE', stock: 45, price: 34.99 },
+          { size: 'A', color: 'Black', sku: 'LPU-A-BLK', stock: 38, price: 34.99 },
+          { size: 'B', color: 'Nude', sku: 'LPU-B-NDE', stock: 52, price: 34.99 },
+          { size: 'B', color: 'Black', sku: 'LPU-B-BLK', stock: 41, price: 34.99 },
+          { size: 'C', color: 'Nude', sku: 'LPU-C-NDE', stock: 67, price: 36.99 },
+          { size: 'C', color: 'Black', sku: 'LPU-C-BLK', stock: 55, price: 36.99 },
+          { size: 'D', color: 'Nude', sku: 'LPU-D-NDE', stock: 34, price: 38.99 },
+          { size: 'D', color: 'Black', sku: 'LPU-D-BLK', stock: 29, price: 38.99 }
         ]
       },
       'selectedSize': null,
+      'selectedColor': null,
       'quantity': 1,
       'bulkMode': false,
       'bulkQuantities': {},
+      get selectedVariant() {
+        if (!this.selectedSize || !this.selectedColor) return null;
+        return this.product.variants.find(v => v.size === this.selectedSize && v.color === this.selectedColor);
+      },
       get currentPrice() {
-        return this.selectedSize ? this.selectedSize.price : 0;
+        return this.selectedVariant ? this.selectedVariant.price : 0;
+      },
+      get currentStock() {
+        return this.selectedVariant ? this.selectedVariant.stock : 0;
       },
       get totalBulkQuantity() {
         return Object.values(this.bulkQuantities).reduce((sum, qty) => sum + (parseInt(qty) || 0), 0);
       },
       get estimatedTotal() {
         if (this.bulkMode) {
-          return this.selectedSize ? (this.selectedSize.price * this.totalBulkQuantity) : 0;
+          return this.selectedVariant ? (this.selectedVariant.price * this.totalBulkQuantity) : 0;
         }
         return this.currentPrice * this.quantity;
       },
       selectSize(size) {
         this.selectedSize = size;
       },
+      selectColor(color) {
+        this.selectedColor = color;
+      },
       addToCart() {
-        if (!this.selectedSize) {
-          alert('Please select a size');
+        if (!this.selectedSize || !this.selectedColor) {
+          alert('Please select both size and color');
           return;
         }
         if (this.bulkMode) {
@@ -74,23 +90,23 @@
             return;
           }
           this.cartCount += this.totalBulkQuantity;
-          alert('Added ' + this.totalBulkQuantity + ' items to cart\\n\\n' + this.product.name + '\\nSize: ' + this.selectedSize.name + '\\nQty: ' + this.totalBulkQuantity + '\\nTotal: ' + this.formatCurrency(this.estimatedTotal));
+          alert('Added ' + this.totalBulkQuantity + ' items to cart\\n\\n' + this.product.name + '\\nSize: ' + this.selectedSize + ' / Color: ' + this.selectedColor + '\\nSKU: ' + this.selectedVariant.sku + '\\nQty: ' + this.totalBulkQuantity + '\\nTotal: ' + this.formatCurrency(this.estimatedTotal));
         } else {
           if (this.quantity < 1) {
             alert('Please enter a valid quantity');
             return;
           }
           this.cartCount += this.quantity;
-          alert('Added to cart:\\n\\n' + this.product.name + '\\nSize: ' + this.selectedSize.name + '\\nQty: ' + this.quantity + '\\nTotal: ' + this.formatCurrency(this.estimatedTotal));
+          alert('Added to cart:\\n\\n' + this.product.name + '\\nSize: ' + this.selectedSize + ' / Color: ' + this.selectedColor + '\\nSKU: ' + this.selectedVariant.sku + '\\nQty: ' + this.quantity + '\\nTotal: ' + this.formatCurrency(this.estimatedTotal));
         }
       },
       formatCurrency(amount) {
-        return '£' + amount.toFixed(2);
+        return '€' + amount.toFixed(2);
       },
       initBulkQuantities() {
         const quantities = {};
-        this.product.sizes.forEach(size => {
-          quantities[size.name] = 0;
+        this.product.variants.forEach(v => {
+          quantities[v.sku] = 0;
         });
         this.bulkQuantities = quantities;
       }
@@ -116,11 +132,11 @@
           <!-- Breadcrumb -->
           <div class="mb-6">
             <nav class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
-              <a href="buyer-dashboard.html" class="hover:text-amber-600 dark:hover:text-amber-400">Home</a>
+              <a href="buyer-dashboard.html" class="hover:text-gray-900 dark:hover:text-gray-400">Home</a>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
               </svg>
-              <a href="buyer-products.html" class="hover:text-amber-600 dark:hover:text-amber-400">Products</a>
+              <a href="buyer-products.html" class="hover:text-gray-900 dark:hover:text-gray-400">Products</a>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
               </svg>
@@ -146,12 +162,15 @@
               <div class="p-6 bg-white border border-gray-200 rounded-2xl dark:bg-gray-800 dark:border-gray-700">
                 <!-- Product Header -->
                 <div class="pb-6 mb-6 border-b border-gray-200 dark:border-gray-700">
-                  <span class="inline-block px-3 py-1 mb-3 text-xs font-medium text-amber-600 rounded-full bg-amber-50 dark:bg-amber-900/20 dark:text-amber-400" x-text="product.category"></span>
+                  <span class="inline-block px-3 py-1 mb-3 text-xs font-medium text-gray-900 rounded-full bg-gray-50 dark:bg-gray-900/20 dark:text-gray-400" x-text="product.category"></span>
                   <h1 class="mb-2 text-3xl font-bold text-gray-900 dark:text-white" x-text="product.name"></h1>
-                  <p class="text-sm text-gray-500 dark:text-gray-400">SKU: <span x-text="selectedSize ? selectedSize.sku : 'Select a size'"></span></p>
+                  <p class="text-sm text-gray-500 dark:text-gray-400">SKU: <span x-text="selectedVariant ? selectedVariant.sku : 'Select size & color'"></span></p>
                   <p class="mt-4 text-3xl font-bold text-gray-900 dark:text-white">
-                    <span x-text="selectedSize ? formatCurrency(selectedSize.price) : '—'"></span>
+                    <span x-text="selectedVariant ? formatCurrency(selectedVariant.price) : '—'"></span>
                     <span class="text-base font-normal text-gray-500 dark:text-gray-400">per unit</span>
+                  </p>
+                  <p x-show="selectedVariant" class="mt-1 text-sm text-green-600 dark:text-green-400">
+                    <span x-text="currentStock"></span> in stock
                   </p>
                 </div>
 
@@ -164,16 +183,38 @@
                 <!-- Size Selection -->
                 <div class="pb-6 mb-6 border-b border-gray-200 dark:border-gray-700">
                   <h3 class="mb-3 text-sm font-semibold text-gray-900 dark:text-white">
-                    Size: <span x-show="selectedSize" class="text-amber-600 dark:text-amber-400" x-text="selectedSize.name"></span>
+                    Size: <span x-show="selectedSize" class="text-gray-900 dark:text-gray-400" x-text="selectedSize"></span>
                   </h3>
-                  <div class="grid grid-cols-2 gap-3">
-                    <template x-for="size in product.sizes" :key="size.name">
+                  <div class="flex flex-wrap gap-3">
+                    <template x-for="size in product.sizes" :key="size">
                       <button
                         @click="selectSize(size)"
                         class="px-4 py-3 text-sm font-medium border-2 rounded-lg transition-all"
-                        :class="selectedSize === size ? 'border-amber-600 bg-amber-50 text-amber-600 dark:border-amber-400 dark:bg-amber-900/20 dark:text-amber-400' : 'border-gray-200 text-gray-700 hover:border-gray-300 dark:border-gray-700 dark:text-gray-300 dark:hover:border-gray-600'"
+                        :class="selectedSize === size ? 'border-gray-900 bg-gray-50 text-gray-900 dark:border-gray-400 dark:bg-gray-900/20 dark:text-gray-400' : 'border-gray-200 text-gray-700 hover:border-gray-300 dark:border-gray-700 dark:text-gray-300 dark:hover:border-gray-600'"
                       >
-                        <span x-text="size.name"></span>
+                        <span x-text="size"></span>
+                      </button>
+                    </template>
+                  </div>
+                </div>
+
+                <!-- Color Selection -->
+                <div class="pb-6 mb-6 border-b border-gray-200 dark:border-gray-700">
+                  <h3 class="mb-3 text-sm font-semibold text-gray-900 dark:text-white">
+                    Color: <span x-show="selectedColor" class="text-gray-900 dark:text-gray-400" x-text="selectedColor"></span>
+                  </h3>
+                  <div class="flex flex-wrap gap-3">
+                    <template x-for="color in product.colors" :key="color">
+                      <button
+                        @click="selectColor(color)"
+                        class="flex items-center gap-2 px-4 py-3 text-sm font-medium border-2 rounded-lg transition-all"
+                        :class="selectedColor === color ? 'border-gray-900 bg-gray-50 text-gray-900 dark:border-gray-400 dark:bg-gray-900/20 dark:text-gray-400' : 'border-gray-200 text-gray-700 hover:border-gray-300 dark:border-gray-700 dark:text-gray-300 dark:hover:border-gray-600'"
+                      >
+                        <span
+                          class="w-4 h-4 rounded-full border border-gray-300"
+                          :style="{ backgroundColor: color === 'Nude' ? '#E8C4A0' : color === 'Black' ? '#1a1a1a' : color === 'White' ? '#fff' : '#ddd' }"
+                        ></span>
+                        <span x-text="color"></span>
                       </button>
                     </template>
                   </div>
@@ -186,14 +227,14 @@
                     <button
                       @click="bulkMode = false"
                       class="px-4 py-2 text-sm font-medium transition-colors rounded-md"
-                      :class="!bulkMode ? 'bg-white text-amber-600 shadow-sm dark:bg-gray-800 dark:text-amber-400' : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200'"
+                      :class="!bulkMode ? 'bg-white text-gray-900 shadow-sm dark:bg-gray-800 dark:text-gray-400' : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200'"
                     >
                       Single Order
                     </button>
                     <button
                       @click="bulkMode = true"
                       class="px-4 py-2 text-sm font-medium transition-colors rounded-md"
-                      :class="bulkMode ? 'bg-white text-amber-600 shadow-sm dark:bg-gray-800 dark:text-amber-400' : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200'"
+                      :class="bulkMode ? 'bg-white text-gray-900 shadow-sm dark:bg-gray-800 dark:text-gray-400' : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200'"
                     >
                       Bulk Order
                     </button>
@@ -214,17 +255,21 @@
 
                 <!-- Bulk Order Mode -->
                 <div x-show="bulkMode" class="pb-6 mb-6 border-b border-gray-200 dark:border-gray-700">
-                  <h3 class="mb-3 text-sm font-semibold text-gray-900 dark:text-white">Enter Quantity for Each Size</h3>
+                  <h3 class="mb-3 text-sm font-semibold text-gray-900 dark:text-white">Enter Quantity for Each Size/Color Variant</h3>
                   <div class="grid grid-cols-2 gap-3 mb-4">
-                    <template x-for="size in product.sizes" :key="size.name">
-                      <div>
-                        <label class="block mb-1 text-xs font-medium text-gray-700 dark:text-gray-300" x-text="size.name"></label>
+                    <template x-for="variant in product.variants" :key="variant.sku">
+                      <div class="p-3 border border-gray-200 rounded-lg dark:border-gray-700">
+                        <label class="block mb-1 text-xs font-medium text-gray-700 dark:text-gray-300">
+                          <span x-text="variant.size + ' / ' + variant.color"></span>
+                          <span class="text-gray-400">(<span x-text="variant.stock"></span> in stock)</span>
+                        </label>
                         <input
                           type="number"
-                          x-model.number="bulkQuantities[size.name]"
+                          x-model.number="bulkQuantities[variant.sku]"
                           min="0"
+                          :max="variant.stock"
                           placeholder="0"
-                          class="w-full px-3 py-2 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                          class="w-full px-3 py-2 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-gray-800"
                         />
                       </div>
                     </template>
@@ -244,14 +289,16 @@
                     <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Estimated Total:</span>
                     <span class="text-2xl font-bold text-gray-900 dark:text-white" x-text="formatCurrency(estimatedTotal)"></span>
                   </div>
-                  <p class="mt-2 text-xs text-gray-500 dark:text-gray-400" x-show="selectedSize">
-                    <span x-show="!bulkMode" x-text="quantity + ' × ' + formatCurrency(selectedSize.price)"></span>
-                    <span x-show="bulkMode" x-text="totalBulkQuantity + ' × ' + formatCurrency(selectedSize.price)"></span>
+                  <p class="mt-2 text-xs text-gray-500 dark:text-gray-400" x-show="selectedVariant && !bulkMode">
+                    <span x-text="quantity + ' × ' + formatCurrency(selectedVariant.price) + ' (' + selectedSize + ' / ' + selectedColor + ')'"></span>
+                  </p>
+                  <p class="mt-2 text-xs text-gray-500 dark:text-gray-400" x-show="bulkMode && totalBulkQuantity > 0">
+                    <span x-text="totalBulkQuantity + ' total units across variants'"></span>
                   </p>
                 </div>
 
                 <!-- Add to Cart Button -->
-                <button @click="addToCart()" class="flex items-center justify-center w-full gap-2 px-6 py-4 text-base font-medium text-white bg-amber-600 rounded-lg hover:bg-amber-700 transition-colors">
+                <button @click="addToCart()" class="flex items-center justify-center w-full gap-2 px-6 py-4 text-base font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-950 transition-colors">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                   </svg>
@@ -283,7 +330,7 @@
         <div class="px-4 mx-auto max-w-screen-2xl sm:px-6 lg:px-8">
           <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <p class="text-sm text-gray-500 dark:text-gray-400">
-              © 2025 Purbeck Ice Cream. All rights reserved.
+              © 2025 ByeBra. All rights reserved.
             </p>
             <div class="flex items-center gap-6 text-sm">
               <a href="#" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300">Help & Support</a>

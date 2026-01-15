@@ -33,13 +33,13 @@ const generateHTMLPlugins = () =>
     return new HtmlWebpackPlugin({
       filename,
       template: `./src/${filename}`,
-      favicon: `./src/images/favicon-purbeck.png`,
+      favicon: `./src/images/byebra-logo.png`,
       inject: "body",
     });
   });
 
 const isProduction = process.env.NODE_ENV === "production";
-const publicPath = isProduction ? "/syncspider-purbeck-demo/" : "/";
+const publicPath = isProduction ? "/syncspider-byebra-demo/" : "/";
 
 module.exports = {
   mode: isProduction ? "production" : "development",

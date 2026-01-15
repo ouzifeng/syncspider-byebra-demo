@@ -7,7 +7,7 @@
       content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
     />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Budget Overview | Purbeck Ice Cream B2B Portal</title>
+    <title>Budget Overview | ByeBra B2B Portal</title>
   </head>
   <body
     x-data="{
@@ -16,9 +16,9 @@
       'darkMode': false,
       'cartCount': 3,
       'user': {
-        name: 'Sarah Mitchell',
-        email: 'sarah.mitchell@thecornishcafe.co.uk',
-        company: 'The Cornish Cafe',
+        name: 'Anna de Vries',
+        email: 'anna.devries@demodeboutique.nl',
+        company: 'De Mode Boutique',
         role: 'Buyer'
       },
       'selectedPeriod': 'mtd',
@@ -123,7 +123,7 @@
         return 'green';
       },
       formatCurrency(amount) {
-        return '£' + amount.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return '€' + amount.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       },
       formatDate(dateString) {
         const date = new Date(dateString);
@@ -166,8 +166,8 @@
             <!-- Total Budget -->
             <div class="p-6 bg-white border border-gray-200 rounded-2xl dark:bg-gray-800 dark:border-gray-700">
               <div class="flex items-center gap-4">
-                <div class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-100 dark:bg-amber-900/20">
-                  <svg class="w-6 h-6 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="flex items-center justify-center w-12 h-12 rounded-full bg-gray-100 dark:bg-gray-900/20">
+                  <svg class="w-6 h-6 text-gray-900 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
                   </svg>
                 </div>
@@ -227,14 +227,14 @@
           </div>
 
           <!-- Budget Reset Notice -->
-          <div class="p-4 mb-8 border-l-4 border-amber-500 rounded-lg bg-amber-50 dark:bg-amber-900/20">
+          <div class="p-4 mb-8 border-l-4 border-gray-800 rounded-lg bg-gray-50 dark:bg-gray-900/20">
             <div class="flex items-start gap-3">
-              <svg class="w-5 h-5 mt-0.5 text-amber-600 dark:text-amber-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-5 h-5 mt-0.5 text-gray-900 dark:text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               <div>
-                <p class="text-sm font-medium text-amber-800 dark:text-amber-300">Budget Reset</p>
-                <p class="mt-1 text-sm text-amber-700 dark:text-amber-400">
+                <p class="text-sm font-medium text-gray-800 dark:text-gray-600">Budget Reset</p>
+                <p class="mt-1 text-sm text-gray-950 dark:text-gray-400">
                   All cost center budgets will reset on <strong x-text="formatDate(budgets[0].resetDate)"></strong>
                   (<span x-text="getDaysUntilReset(budgets[0].resetDate)"></span> days remaining)
                 </p>
@@ -331,7 +331,7 @@
                     <template x-for="(product, index) in budget.topProducts" :key="index">
                       <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg dark:border-gray-700">
                         <div class="flex items-center gap-3">
-                          <div class="flex items-center justify-center w-8 h-8 text-xs font-bold text-white rounded-full bg-gradient-to-br from-amber-500 to-amber-600" x-text="index + 1"></div>
+                          <div class="flex items-center justify-center w-8 h-8 text-xs font-bold text-white rounded-full bg-gradient-to-br from-gray-800 to-gray-900" x-text="index + 1"></div>
                           <p class="text-sm font-medium text-gray-900 dark:text-white" x-text="product.name"></p>
                         </div>
                         <div class="text-right">
@@ -353,7 +353,7 @@
         <div class="px-4 mx-auto max-w-screen-2xl sm:px-6 lg:px-8">
           <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <p class="text-sm text-gray-500 dark:text-gray-400">
-              © 2025 Purbeck Ice Cream. All rights reserved.
+              © 2025 ByeBra. All rights reserved.
             </p>
             <div class="flex items-center gap-6 text-sm">
               <a href="#" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300">Help & Support</a>

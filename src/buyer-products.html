@@ -7,7 +7,7 @@
       content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
     />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Browse Products | Purbeck Ice Cream B2B Portal</title>
+    <title>Browse Products | ByeBra B2B Portal</title>
   </head>
   <body
     x-data="{
@@ -16,21 +16,21 @@
       'darkMode': false,
       'cartCount': 3,
       'user': {
-        name: 'Sarah Mitchell',
-        email: 'sarah.mitchell@thecornishcafe.co.uk',
-        company: 'The Cornish Cafe',
+        name: 'Anna de Vries',
+        email: 'anna.devries@demodeboutique.nl',
+        company: 'De Mode Boutique',
         role: 'Buyer'
       },
       'selectedCategory': 'all',
       'sortBy': 'name',
       'viewMode': 'grid',
       'products': [
-        { id: 1, name: 'Vanilla Bean', sku: 'VB-5L-NAP', price: 24.50, image: './images/product/icrecream/vb-400x400.png', category: 'Dairy Ice Cream', stock: 145, unit: '5L Napoli' },
-        { id: 2, name: 'Serious Chocolate', sku: 'CHO-5L-NAP', price: 26.00, image: './images/product/icrecream/chocolate-400x400.png', category: 'Dairy Ice Cream', stock: 112, unit: '5L Napoli' },
-        { id: 3, name: 'Honeycombe Hash', sku: 'HH-5L-NAP', price: 26.00, image: './images/product/icrecream/hh-400x400.png', category: 'Dairy Ice Cream', stock: 73, unit: '5L Napoli' },
-        { id: 4, name: 'Chocolate Orange', sku: 'CO-5L-NAP', price: 26.00, image: './images/product/icrecream/choc_orange-400x400.png', category: 'Dairy Ice Cream', stock: 64, unit: '5L Napoli' },
-        { id: 5, name: 'Orange Choc Chip', sku: 'OCC-5L-NAP', price: 26.00, image: './images/product/icrecream/choc_orange-400x400.png', category: 'Dairy Ice Cream', stock: 52, unit: '5L Napoli' },
-        { id: 6, name: 'Cherry, Red Grape & Hibiscus Sorbet', sku: 'CRH-5L-NAP', price: 24.00, image: './images/product/icrecream/cherry_hibiscus-400x400.png', category: 'Sorbet', stock: 38, unit: '5L Napoli' }
+        { id: 1, name: 'Lace-It Push-Up Bra', sku: 'LPU-A-NDE', price: 34.99, image: './images/product/byebra/lace-it-bra.png', category: 'Adhesive Bras', stock: 145, unit: 'piece', sizes: ['A', 'B', 'C', 'D'], colors: ['Nude', 'Black'] },
+        { id: 2, name: 'Breast Lift Tape', sku: 'BLT-S-NDE', price: 19.99, image: './images/product/byebra/breast-tape.png', category: 'Body Tape', stock: 312, unit: 'roll', sizes: ['S', 'M', 'L', 'XL'], colors: ['Nude', 'Black', 'White'] },
+        { id: 3, name: 'Sculpting Bodysuit', sku: 'SCB-XS-NDE', price: 59.99, image: './images/product/byebra/bodysuit.png', category: 'Shapewear', stock: 87, unit: 'piece', sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'], colors: ['Nude', 'Black'] },
+        { id: 4, name: 'Silicone Nipple Covers', sku: 'SNC-OS-NDE', price: 14.99, image: './images/product/byebra/nipple-covers.png', category: 'Accessories', stock: 256, unit: 'pair', sizes: ['One Size'], colors: ['Nude', 'Black'] },
+        { id: 5, name: 'High-Waist Shaping Shorts', sku: 'HWS-S-NDE', price: 39.99, image: './images/product/byebra/shaping-shorts.png', category: 'Shapewear', stock: 124, unit: 'piece', sizes: ['S', 'M', 'L', 'XL'], colors: ['Nude', 'Black'] },
+        { id: 6, name: 'Invisible Push-Up Pads', sku: 'IPP-S-CLR', price: 12.99, image: './images/product/byebra/push-up-pads.png', category: 'Accessories', stock: 198, unit: 'pair', sizes: ['S', 'M', 'L'], colors: ['Clear', 'Nude'] }
       ],
       get filteredProducts() {
         let filtered = this.products;
@@ -51,7 +51,7 @@
         alert('Added to cart: ' + product.name);
       },
       formatPrice(price) {
-        return '£' + price.toFixed(2);
+        return '€' + price.toFixed(2);
       }
     }"
     x-init="
@@ -101,11 +101,13 @@
                   >
                   <select
                     x-model="selectedCategory"
-                    class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+                    class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-gray-800 focus:outline-none dark:border-gray-600 dark:bg-gray-700 dark:text-white"
                   >
                     <option value="all">All Categories</option>
-                    <option value="Dairy Ice Cream">Dairy Ice Cream</option>
-                    <option value="Sorbet">Sorbet</option>
+                    <option value="Adhesive Bras">Adhesive Bras</option>
+                    <option value="Body Tape">Body Tape</option>
+                    <option value="Shapewear">Shapewear</option>
+                    <option value="Accessories">Accessories</option>
                   </select>
                 </div>
 
@@ -117,7 +119,7 @@
                   >
                   <select
                     x-model="sortBy"
-                    class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+                    class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-gray-800 focus:outline-none dark:border-gray-600 dark:bg-gray-700 dark:text-white"
                   >
                     <option value="name">Name (A-Z)</option>
                     <option value="price-low">Price (Low to High)</option>
@@ -128,7 +130,7 @@
                 <!-- Clear Filters -->
                 <button
                   @click="selectedCategory = 'all'; sortBy = 'name'"
-                  class="w-full rounded-lg border border-amber-600 px-4 py-2 text-sm font-medium text-amber-600 hover:bg-amber-50 dark:border-amber-400 dark:text-amber-400 dark:hover:bg-amber-900/20"
+                  class="w-full rounded-lg border border-gray-900 px-4 py-2 text-sm font-medium text-gray-900 hover:bg-gray-50 dark:border-amber-400 dark:text-gray-400 dark:hover:bg-gray-900/20"
                 >
                   Clear All Filters
                 </button>
@@ -146,7 +148,7 @@
                 <div class="flex items-center gap-2">
                   <button
                     @click="viewMode = 'grid'"
-                    :class="viewMode === 'grid' ? 'bg-amber-600 text-white' : 'bg-white text-gray-600 dark:bg-gray-800 dark:text-gray-300'"
+                    :class="viewMode === 'grid' ? 'bg-gray-900 text-white' : 'bg-white text-gray-600 dark:bg-gray-800 dark:text-gray-300'"
                     class="rounded-lg border border-gray-300 p-2 dark:border-gray-700"
                   >
                     <svg
@@ -165,7 +167,7 @@
                   </button>
                   <button
                     @click="viewMode = 'list'"
-                    :class="viewMode === 'list' ? 'bg-amber-600 text-white' : 'bg-white text-gray-600 dark:bg-gray-800 dark:text-gray-300'"
+                    :class="viewMode === 'list' ? 'bg-gray-900 text-white' : 'bg-white text-gray-600 dark:bg-gray-800 dark:text-gray-300'"
                     class="rounded-lg border border-gray-300 p-2 dark:border-gray-700"
                   >
                     <svg
@@ -217,7 +219,7 @@
                         class="mb-2 block"
                       >
                         <h3
-                          class="line-clamp-2 text-base font-semibold text-gray-900 hover:text-amber-600 dark:text-white dark:hover:text-amber-400"
+                          class="line-clamp-2 text-base font-semibold text-gray-900 hover:text-gray-900 dark:text-white dark:hover:text-gray-400"
                           x-text="product.name"
                         ></h3>
                       </a>
@@ -244,7 +246,7 @@
                         </div>
                         <button
                           @click="addToCart(product)"
-                          class="rounded-lg bg-amber-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-amber-700"
+                          class="rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-950"
                         >
                           Select Options
                         </button>
@@ -277,7 +279,7 @@
                       ></p>
                       <a :href="'buyer-product-detail.html?id=' + product.id">
                         <h3
-                          class="mb-2 text-lg font-semibold text-gray-900 hover:text-amber-600 dark:text-white dark:hover:text-amber-400"
+                          class="mb-2 text-lg font-semibold text-gray-900 hover:text-gray-900 dark:text-white dark:hover:text-gray-400"
                           x-text="product.name"
                         ></h3>
                       </a>
@@ -304,7 +306,7 @@
                       </div>
                       <button
                         @click="addToCart(product)"
-                        class="rounded-lg bg-amber-600 px-6 py-2 text-sm font-medium text-white transition-colors hover:bg-amber-700"
+                        class="rounded-lg bg-gray-900 px-6 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-950"
                       >
                         Select Options
                       </button>
@@ -326,7 +328,7 @@
             class="flex flex-col items-center justify-between gap-4 sm:flex-row"
           >
             <p class="text-sm text-gray-500 dark:text-gray-400">
-              © 2025 Purbeck Ice Cream. All rights reserved.
+              © 2025 ByeBra. All rights reserved.
             </p>
             <div class="flex items-center gap-6 text-sm">
               <a

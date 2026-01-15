@@ -7,7 +7,7 @@
       content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
     />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Bulk Order Upload | Purbeck Ice Cream B2B Portal</title>
+    <title>Bulk Order Upload | ByeBra B2B Portal</title>
   </head>
   <body
     x-data="{
@@ -16,9 +16,9 @@
       'darkMode': false,
       'cartCount': 3,
       'user': {
-        name: 'Sarah Mitchell',
-        email: 'sarah.mitchell@thecornishcafe.co.uk',
-        company: 'The Cornish Cafe',
+        name: 'Anna de Vries',
+        email: 'anna.devries@demodeboutique.nl',
+        company: 'De Mode Boutique',
         role: 'Buyer'
       },
       'uploadStep': 1,
@@ -117,7 +117,7 @@
         this.uploadedData = [];
       },
       formatCurrency(amount) {
-        return '£' + amount.toFixed(2);
+        return '€' + amount.toFixed(2);
       }
     }"
     x-init="
@@ -150,7 +150,7 @@
             <div class="flex items-center justify-between max-w-3xl mx-auto">
               <!-- Step 1 -->
               <div class="flex items-center">
-                <div class="flex items-center justify-center w-10 h-10 rounded-full" :class="uploadStep >= 1 ? 'bg-amber-600 text-white' : 'bg-gray-200 text-gray-600 dark:bg-gray-700 dark:text-gray-400'">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full" :class="uploadStep >= 1 ? 'bg-gray-900 text-white' : 'bg-gray-200 text-gray-600 dark:bg-gray-700 dark:text-gray-400'">
                   <svg x-show="uploadStep > 1" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                   </svg>
@@ -159,11 +159,11 @@
                 <span class="ml-3 text-sm font-medium" :class="uploadStep >= 1 ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400'">Upload File</span>
               </div>
 
-              <div class="flex-1 h-1 mx-4" :class="uploadStep >= 2 ? 'bg-amber-600' : 'bg-gray-200 dark:bg-gray-700'"></div>
+              <div class="flex-1 h-1 mx-4" :class="uploadStep >= 2 ? 'bg-gray-900' : 'bg-gray-200 dark:bg-gray-700'"></div>
 
               <!-- Step 2 -->
               <div class="flex items-center">
-                <div class="flex items-center justify-center w-10 h-10 rounded-full" :class="uploadStep >= 2 ? 'bg-amber-600 text-white' : 'bg-gray-200 text-gray-600 dark:bg-gray-700 dark:text-gray-400'">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full" :class="uploadStep >= 2 ? 'bg-gray-900 text-white' : 'bg-gray-200 text-gray-600 dark:bg-gray-700 dark:text-gray-400'">
                   <svg x-show="uploadStep > 2" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                   </svg>
@@ -172,11 +172,11 @@
                 <span class="ml-3 text-sm font-medium" :class="uploadStep >= 2 ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400'">Review & Configure</span>
               </div>
 
-              <div class="flex-1 h-1 mx-4" :class="uploadStep >= 3 ? 'bg-amber-600' : 'bg-gray-200 dark:bg-gray-700'"></div>
+              <div class="flex-1 h-1 mx-4" :class="uploadStep >= 3 ? 'bg-gray-900' : 'bg-gray-200 dark:bg-gray-700'"></div>
 
               <!-- Step 3 -->
               <div class="flex items-center">
-                <div class="flex items-center justify-center w-10 h-10 rounded-full" :class="uploadStep >= 3 ? 'bg-amber-600 text-white' : 'bg-gray-200 text-gray-600 dark:bg-gray-700 dark:text-gray-400'">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full" :class="uploadStep >= 3 ? 'bg-gray-900 text-white' : 'bg-gray-200 text-gray-600 dark:bg-gray-700 dark:text-gray-400'">
                   <span>3</span>
                 </div>
                 <span class="ml-3 text-sm font-medium" :class="uploadStep >= 3 ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400'">Submit</span>
@@ -187,14 +187,14 @@
           <!-- Step 1: Upload File -->
           <div x-show="uploadStep === 1" class="max-w-4xl mx-auto">
             <!-- Info Box -->
-            <div class="p-6 mb-6 border-l-4 border-amber-500 rounded-lg bg-amber-50 dark:bg-amber-900/20">
+            <div class="p-6 mb-6 border-l-4 border-gray-800 rounded-lg bg-gray-50 dark:bg-gray-900/20">
               <div class="flex items-start gap-3">
-                <svg class="w-6 h-6 mt-0.5 text-amber-600 dark:text-amber-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-6 h-6 mt-0.5 text-gray-900 dark:text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <div>
-                  <p class="font-semibold text-amber-900 dark:text-amber-300">How Bulk Upload Works</p>
-                  <ul class="mt-2 space-y-1 text-sm text-amber-800 dark:text-amber-400">
+                  <p class="font-semibold text-gray-900 dark:text-gray-600">How Bulk Upload Works</p>
+                  <ul class="mt-2 space-y-1 text-sm text-gray-800 dark:text-gray-400">
                     <li>• Download the CSV template below</li>
                     <li>• Fill in Store ID, Store Name, Product SKU, and Quantity for each line</li>
                     <li>• Upload the completed CSV file</li>
@@ -224,7 +224,7 @@
                         </svg>
                         Download Template
                       </button>
-                      <a href="#" class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-amber-600 border border-amber-600 rounded-lg hover:bg-amber-50 dark:text-amber-400 dark:border-amber-400 dark:hover:bg-amber-900/20">
+                      <a href="#" class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-900 border border-gray-900 rounded-lg hover:bg-gray-50 dark:text-gray-400 dark:border-gray-400 dark:hover:bg-gray-900/20">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
@@ -242,7 +242,7 @@
 
               <!-- Uploading State -->
               <div x-show="uploadStep === 'uploading'" class="flex flex-col items-center justify-center p-12">
-                <div class="w-16 h-16 mb-4 border-4 border-amber-600 border-t-transparent rounded-full animate-spin"></div>
+                <div class="w-16 h-16 mb-4 border-4 border-gray-900 border-t-transparent rounded-full animate-spin"></div>
                 <p class="text-sm font-medium text-gray-900 dark:text-white">Processing file...</p>
                 <p class="text-xs text-gray-500 dark:text-gray-400">Please wait while we parse your CSV</p>
               </div>
@@ -250,7 +250,7 @@
               <!-- Upload Area -->
               <div x-show="uploadStep === 1">
                 <label class="block">
-                  <div class="flex flex-col items-center justify-center p-12 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer hover:border-amber-500 dark:border-gray-600 dark:hover:border-amber-400">
+                  <div class="flex flex-col items-center justify-center p-12 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer hover:border-gray-800 dark:border-gray-600 dark:hover:border-gray-400">
                     <svg class="w-12 h-12 mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                     </svg>
@@ -273,7 +273,7 @@
                       <p class="text-sm font-medium text-gray-700 dark:text-gray-300">Don't have a file ready?</p>
                       <p class="text-xs text-gray-500 dark:text-gray-400">Try the demo with sample data</p>
                     </div>
-                    <button @click="simulateUpload()" class="px-4 py-2 text-sm font-medium text-amber-600 border border-amber-600 rounded-lg hover:bg-amber-50 dark:text-amber-400 dark:border-amber-400 dark:hover:bg-amber-900/20">
+                    <button @click="simulateUpload()" class="px-4 py-2 text-sm font-medium text-gray-900 border border-gray-900 rounded-lg hover:bg-gray-50 dark:text-gray-400 dark:border-gray-400 dark:hover:bg-gray-900/20">
                       Try Demo
                     </button>
                   </div>
@@ -390,7 +390,7 @@
                       </div>
                     </div>
 
-                    <button @click="submitBulkOrder()" class="flex items-center justify-center w-full gap-2 px-6 py-3 mt-6 text-sm font-medium text-white bg-amber-600 rounded-lg hover:bg-amber-700">
+                    <button @click="submitBulkOrder()" class="flex items-center justify-center w-full gap-2 px-6 py-3 mt-6 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-950">
                       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                       </svg>
@@ -413,7 +413,7 @@
         <div class="px-4 mx-auto max-w-screen-2xl sm:px-6 lg:px-8">
           <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <p class="text-sm text-gray-500 dark:text-gray-400">
-              © 2025 Purbeck Ice Cream. All rights reserved.
+              © 2025 ByeBra. All rights reserved.
             </p>
             <div class="flex items-center gap-6 text-sm">
               <a href="#" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300">Help & Support</a>

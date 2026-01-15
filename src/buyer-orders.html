@@ -7,7 +7,7 @@
       content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
     />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>My Orders | Purbeck Ice Cream B2B Portal</title>
+    <title>My Orders | ByeBra B2B Portal</title>
   </head>
   <body
     x-data="{
@@ -16,9 +16,9 @@
       'darkMode': false,
       'cartCount': 3,
       'user': {
-        name: 'Sarah Mitchell',
-        email: 'sarah.mitchell@thecornishcafe.co.uk',
-        company: 'The Cornish Cafe',
+        name: 'Anna de Vries',
+        email: 'anna.devries@demodeboutique.nl',
+        company: 'De Mode Boutique',
         role: 'Buyer'
       },
       'filterStatus': 'all',
@@ -126,7 +126,7 @@
         return configs[status] || configs.draft;
       },
       formatCurrency(amount) {
-        return '£' + amount.toFixed(2);
+        return '€' + amount.toFixed(2);
       },
       formatDate(dateString) {
         const date = new Date(dateString);
@@ -160,7 +160,7 @@
           <div class="mb-8">
             <h1 class="text-3xl font-bold text-gray-900 dark:text-white">My Orders</h1>
             <p class="mt-2 text-gray-600 dark:text-gray-400">
-              Track and manage your ice cream orders
+              Track and manage your shapewear orders
             </p>
           </div>
 
@@ -225,7 +225,7 @@
                           :class="{
                             'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300': order.status === 'draft',
                             'bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-300': order.status === 'approved',
-                            'bg-amber-100 text-amber-800 dark:bg-amber-900/20 dark:text-amber-300': order.status === 'dispatched',
+                            'bg-gray-100 text-gray-800 dark:bg-gray-900/20 dark:text-gray-600': order.status === 'dispatched',
                             'bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-300': order.status === 'delivered'
                           }"
                         >
@@ -270,8 +270,8 @@
                       </p>
                     </div>
 
-                    <div x-show="order.status === 'dispatched'" class="p-3 mt-4 border-l-4 border-amber-500 rounded-lg bg-amber-50 dark:bg-amber-900/20">
-                      <p class="text-sm text-amber-800 dark:text-amber-300">
+                    <div x-show="order.status === 'dispatched'" class="p-3 mt-4 border-l-4 border-gray-800 rounded-lg bg-gray-50 dark:bg-gray-900/20">
+                      <p class="text-sm text-gray-800 dark:text-gray-600">
                         Estimated delivery: <strong x-text="formatDate(order.estimatedDelivery)"></strong>
                       </p>
                     </div>
@@ -292,7 +292,7 @@
                       </svg>
                       View Details
                     </button>
-                    <button @click="reorder(order)" x-show="order.status === 'delivered'" class="flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-amber-600 rounded-lg hover:bg-amber-700">
+                    <button @click="reorder(order)" x-show="order.status === 'delivered'" class="flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-950">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                       </svg>
@@ -310,7 +310,7 @@
               </svg>
               <p class="text-lg font-semibold text-gray-900 dark:text-white">No orders found</p>
               <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">Try adjusting your filters or start a new order</p>
-              <a href="buyer-products.html" class="inline-block px-6 py-3 mt-6 text-sm font-medium text-white bg-amber-600 rounded-lg hover:bg-amber-700">
+              <a href="buyer-products.html" class="inline-block px-6 py-3 mt-6 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-950">
                 Browse Products
               </a>
             </div>
@@ -323,7 +323,7 @@
         <div class="px-4 mx-auto max-w-screen-2xl sm:px-6 lg:px-8">
           <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <p class="text-sm text-gray-500 dark:text-gray-400">
-              © 2025 Purbeck Ice Cream. All rights reserved.
+              © 2025 ByeBra. All rights reserved.
             </p>
             <div class="flex items-center gap-6 text-sm">
               <a href="#" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300">Help & Support</a>

@@ -7,7 +7,7 @@
       content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
     />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Orders | Purbeck Ice Cream B2B Portal</title>
+    <title>Orders | ByeBra B2B Portal</title>
   </head>
   <body
     x-data="{ page: 'ordersPanel', 'loaded': true, 'darkMode': false, 'stickyMenu': false, 'sidebarToggle': false, 'scrollTop': false }"
@@ -211,7 +211,7 @@
                           </td>
                           <td class="px-6 py-4 text-sm text-gray-900 dark:text-white" x-text="formatDate(order.orderDate)"></td>
                           <td class="px-6 py-4">
-                            <div class="text-sm font-medium text-gray-900 dark:text-white">£<span x-text="order.totalValue.toFixed(2)"></span></div>
+                            <div class="text-sm font-medium text-gray-900 dark:text-white">€<span x-text="order.totalValue.toFixed(2)"></span></div>
                           </td>
                           <td class="px-6 py-4 text-sm text-gray-900 dark:text-white">
                             <span x-text="order.items"></span> items
@@ -333,15 +333,15 @@
                                   <td class="px-4 py-3 text-gray-900 dark:text-white" x-text="item.name"></td>
                                   <td class="px-4 py-3 text-gray-500 dark:text-gray-400 text-xs" x-text="item.sku"></td>
                                   <td class="px-4 py-3 text-gray-900 dark:text-white text-center" x-text="item.quantity"></td>
-                                  <td class="px-4 py-3 text-gray-900 dark:text-white text-right">£<span x-text="item.unitPrice.toFixed(2)"></span></td>
-                                  <td class="px-4 py-3 font-medium text-gray-900 dark:text-white text-right">£<span x-text="(item.quantity * item.unitPrice).toFixed(2)"></span></td>
+                                  <td class="px-4 py-3 text-gray-900 dark:text-white text-right">€<span x-text="item.unitPrice.toFixed(2)"></span></td>
+                                  <td class="px-4 py-3 font-medium text-gray-900 dark:text-white text-right">€<span x-text="(item.quantity * item.unitPrice).toFixed(2)"></span></td>
                                 </tr>
                               </template>
                             </tbody>
                             <tfoot class="bg-gray-50 dark:bg-gray-700">
                               <tr>
                                 <td colspan="4" class="px-4 py-3 text-right font-medium text-gray-900 dark:text-white">Order Total:</td>
-                                <td class="px-4 py-3 font-bold text-gray-900 dark:text-white text-right">£<span x-text="selectedOrder.totalValue.toFixed(2)"></span></td>
+                                <td class="px-4 py-3 font-bold text-gray-900 dark:text-white text-right">€<span x-text="selectedOrder.totalValue.toFixed(2)"></span></td>
                               </tr>
                             </tfoot>
                           </table>
